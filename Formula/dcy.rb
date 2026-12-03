@@ -5,20 +5,20 @@
 class Dcy < Formula
   desc "Dcycle CLI"
   homepage "https://github.com/Dcycle-by-WUM/dcycle-backend-app/tree/main/dc-go"
-  version "0.0.134"
+  version "0.0.135"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.134/dcy_0.0.134_darwin_amd64.tar.gz"
-      sha256 "d8d9dd92b35399686fd04d4c301d6cbeeccbb3836b5314795173cb85f5daf5ab"
+      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.135/dcy_0.0.135_darwin_amd64.tar.gz"
+      sha256 "380c4ba7b4099ce6bd2d1e3700312b0fd9c1a21c70679fbf9a748abbb15ac46e"
 
       define_method(:install) do
         bin.install "dcy"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.134/dcy_0.0.134_darwin_arm64.tar.gz"
-      sha256 "f8188920522949dead2eb44348b0c014cb33242db8fb362527a69be6ac126940"
+      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.135/dcy_0.0.135_darwin_arm64.tar.gz"
+      sha256 "f0c4a73e275f0f048bb726cc2e33f5959125c505fd746ba9c6acd0be52f68615"
 
       define_method(:install) do
         bin.install "dcy"
@@ -28,15 +28,15 @@ class Dcy < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.134/dcy_0.0.134_linux_amd64.tar.gz"
-      sha256 "9875a7a45d452e200693b98657ec3c4d2310b40e25e69db84655ea6a1957d984"
+      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.135/dcy_0.0.135_linux_amd64.tar.gz"
+      sha256 "80f820f956e829a857b0cbc7d7556b960a08feb4ed464ccb0bc70dd635fafac8"
       define_method(:install) do
         bin.install "dcy"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.134/dcy_0.0.134_linux_arm64.tar.gz"
-      sha256 "3868675d9de9fd79f506e0b5d1ee661f2061d7375fcae2270825e891f75047fb"
+      url "https://github.com/Dcycle-by-WUM/dcy-releases/releases/download/v0.0.135/dcy_0.0.135_linux_arm64.tar.gz"
+      sha256 "017c9c99bee68cbc92a2152b5b0503b29f73c629aa22b7888368f3ac650db478"
       define_method(:install) do
         bin.install "dcy"
       end
