@@ -1,0 +1,38 @@
+# gitleaks configuration: the default rules (`useDefault`), minus identifiers that are public by design and only
+# look like secrets. Used by the PR check (.github/workflows/secrets.yml), the pre-commit hook and the Claude Code
+# hook. Allowlist a false positive here, as narrowly as possible (a line pattern or one rule), never a whole file.
+
+[extend]
+useDefault = true
+
+# Our most leaked secret types that the default rules miss (checked against the 85 alerts GitHub raised in Nov 2026).
+[[rules]]
+id = "hubspot-private-app-token"
+description = "HubSpot private app access token"
+regex = '''\bpat-(?:na|eu|ap)\d-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b'''
+keywords = ["pat-na", "pat-eu", "pat-ap"]
+
+[[rules]]
+id = "google-oauth-client-secret"
+description = "Google OAuth client secret"
+regex = '''\bGOCSPX-[A-Za-z0-9_-]{28}\b'''
+keywords = ["gocspx"]
+
+[[allowlists]]
+description = "Public client-side identifiers: Clerk publishable keys, Sentry DSN public keys, HubSpot portal/form ids, CSP hashes"
+regexTarget = "line"
+regexes = [
+  '''(?i)\b(VITE_|NEXT_PUBLIC_)?CLERK_PUBLISHABLE_KEY\b''',
+  '''sentry_key=''',
+  '''(?i)\bHUBSPOT_[A-Z_]*(FORM|PORTAL)_?(ID|GUID)S?\b''',
+  '''script-src''',
+]
+
+[[allowlists]]
+description = "UI and translation keys the generic rule mistakes for secrets"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = [
+  '''\b(labelKey|accessorKey|i18nKey|translationKey|aria-keyshortcuts)\b''',
+  '''^\s*key:\s*['"][A-Za-z0-9_.-]+['"],?\s*$''',
+]
